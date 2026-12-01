@@ -2,11 +2,24 @@
 set -e
 
 if [ "$1" = "configure" ]; then
+    # Tornar o launcher executavel.
+    if [ -f /usr/bin/bluesync ]; then
+        chmod 0755 /usr/bin/bluesync
+    fi
+
+    # Atualizar cache de icones.
     if command -v gtk-update-icon-cache >/dev/null 2>&1; then
         gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
     fi
+
+    # Atualizar banco de dados de aplicacoes.
     if command -v update-desktop-database >/dev/null 2>&1; then
         update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+    fi
+
+    # Criar diretorio de configuracao do usuario.
+    if [ -n "${HOME}" ]; then
+        mkdir -p "${HOME}/.config/bluesync" 2>/dev/null || true
     fi
 fi
 

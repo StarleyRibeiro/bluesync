@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""BlueSync launcher.
+
+Executes the main application with the privileges required to write
+Bluetooth pairing keys to /var/lib/bluetooth/.
+"""
+import os
+import sys
+import subprocess
+
+
+def main():
+    app_script = "/opt/bluesync/main.py"
+
+    if os.geteuid() != 0:
+        # Re-exec with sudo if not already root.
+        try:
+            subprocess.check_call(["sudo", "python3", app_script] + sys.argv[1:])
+        except FileNotFoundError:
+            print("Erro: 'sudo' nao encontrado. Instale sudo ou execute como root.")
+            sys.exit(1)
+        except subprocess.CalledProcessError as exc:
+            sys.exit(exc.returncode)
+    else:
+        subprocess.check_call([sys.executable, app_script] + sys.argv[1:])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,38 @@
+BlueSync - Bluetooth Dual-Boot Sync
+====================================
+
+Sincroniza chaves de pareamento Bluetooth exportadas do registro do
+Windows para o Linux (BlueZ), permitindo dispositivos com rotacao de
+MAC (como o teclado AK820 e o mouse X11mouse2) funcionarem em dual-boot.
+
+Instalacao
+----------
+  sudo dpkg -i bluesync_1.0.0_amd64.deb
+  sudo apt-get install -f  # se faltarem dependencias
+
+Uso
+---
+  bluesync
+
+O aplicativo precisa de permissao de administrador para gravar as chaves
+em /var/lib/bluetooth/. O launcher /usr/bin/bluesync solicita sudo
+automaticamente quando necessario.
+
+Fluxo de uso
+------------
+  1. No Windows, exporte o registro:
+     HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters
+  2. No Linux, abra o BlueSync e importe o arquivo .reg.
+  3. Sincronize as chaves para o BlueZ.
+  4. Conecte os dispositivos pelo menu Bluetooth do Linux.
+
+Arquivos do pacote
+------------------
+  /usr/bin/bluesync          - Launcher executavel
+  /opt/bluesync/             - Codigo fonte do aplicativo
+  /usr/share/applications/bluesync.desktop - Atalho do menu
+  /usr/share/icons/hicolor/  - Icones do aplicativo
+
+Links
+-----
+  Repositorio: https://github.com/StarleyRibeiro/bluesync
