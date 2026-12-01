@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.reg.bak
+*.info.bak
+/var/lib/bluesync-backup/
+.DS_Store
+.env
+*.log

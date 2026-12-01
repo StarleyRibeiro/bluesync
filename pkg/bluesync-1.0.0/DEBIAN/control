@@ -1,0 +1,13 @@
+Package: bluesync
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: amd64
+Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1
+Maintainer: Starley <starley@localhost>
+Description: BlueSync - Bluetooth dual-boot sync
+ Sincroniza chaves de pareamento Bluetooth exportadas do registro do
+ Windows (HKLM\SYSTEM\CurrentControlSet\Services\BTHPORT\Parameters)
+ e as injeta no BlueZ no Linux, permitindo que dispositivos que
+ rotacionam o endereco MAC (como o teclado AK820 e o mouse X11mouse2)
+ funcionem em dual-boot sem novo pareamento a cada troca de sistema.

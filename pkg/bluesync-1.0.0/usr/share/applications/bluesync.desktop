@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=BlueSync
+GenericName=Bluetooth Dual-Boot Sync
+Comment=Sincroniza chaves de pareamento Bluetooth entre Windows e Linux
+Exec=sudo python3 /opt/bluesync/main.py
+Icon=bluesync
+Terminal=false
+Type=Application
+Categories=System;Settings;Hardware;
+StartupNotify=true
+Keywords=bluetooth;sync;windows;linux;dualboot;pairing;
