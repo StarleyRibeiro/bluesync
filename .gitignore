@@ -7,3 +7,6 @@ __pycache__/
 .DS_Store
 .env
 *.log
+keys*.reg
+SYSTEM
+SAM
